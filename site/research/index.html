@@ -1,16 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research, Global Markets Multi-Asset Fund</title><meta name="claude:search" content="A finance society fund website with live paper-trading performance, a research ledger of trade ideas, team and reading library. Deep navy and white institutional asset-manager style matching the society's logo with serif headings, line and bar charts and tables. Like a hedge fund or student investment club site."><meta name="description" content="The ESCP Finance Society Global Markets Multi-Asset Fund's research ledger, every trade idea from first pitch to post-mortem."><meta name="theme-color" content="#07294a">
+<title>Research, Global Markets Multi-Asset Fund</title><meta name="claude:search" content="A student finance society fund website with live paper-trading performance, a research ledger of trade ideas, team and reading library. Dark navy glass design with a glowing animated hero, tilted live chart cards, a scrolling ticker, a team carousel and a floating search bar. Like a hedge fund, fintech or research data site."><meta name="description" content="The ESCP Finance Society Global Markets Multi-Asset Fund's research ledger, every trade idea from first pitch to post-mortem."><meta name="theme-color" content="#031427">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css"></head>
 <body data-page="research" data-root="../"><div id="header"></div>
+<section class="page-head"><canvas aria-hidden="true"></canvas><div class="wrap"><div class="eyebrow rv">Research</div><h1 class="rv d1">The research ledger</h1>
+<p class="lede rv d2">Every idea the desks have pitched, at whatever stage it reached. Ideas that were rejected stay on the list.</p><div class="rv d3" id="sample-slot"></div></div></section>
 
-<section class="page-head"><div class="wrap"><div class="eyebrow">Research</div><h1>The research ledger</h1>
-<p class="lede">Every idea the desks have pitched, at whatever stage it reached. Ideas that were rejected stay on the list.</p></div></section>
-<div class="wrap"><div class="kf"><div class="figures" id="kf"></div></div>
-<div class="section" style="padding-top:64px"><div class="sec-grid"><div class="sec-label"><div class="eyebrow">Process</div><h2>From pitch to post-mortem</h2></div><div class="sec-body"><div class="rows" id="process"></div></div></div>
-<div class="block" style="margin-top:88px"><div class="eyebrow">Ledger</div><h2>All ideas</h2>
-<div class="filters"><select id="f-book" aria-label="Book"></select><select id="f-status" aria-label="Stage"></select></div>
-<div class="tbl-wrap" id="tbl-ideas"></div><p class="prov">P&amp;L for live and closed ideas comes from the account, credited through the allocations file. It is never entered by hand.</p></div></div></div>
-<div id="footer"></div>
+<div class="wrap"><div class="figs" id="kf" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
+<section class="section split" style="padding-bottom:40px"><div class="stick rv"><div class="eyebrow">Process</div><h2>From pitch to post-mortem</h2></div>
+<div class="timeline" id="process"><div class="rail"><i></i></div></div></section>
+<section class="glass panel block rv" id="ideas"><div class="eyebrow">Ledger</div><h2>All ideas</h2>
+<div class="filters" style="margin-top:16px"><div class="seg" id="f-book" role="group" aria-label="Team"></div><div class="seg" id="f-status" role="group" aria-label="Stage"></div></div>
+<div class="tbl-wrap" id="tbl-ideas"></div><p class="prov">P&amp;L for live and closed ideas comes from the account, credited through the allocations file. It is never entered by hand.</p></section>
+<div style="height:40px"></div></div>
+<div id="footer"></div><div id="cmd"></div>
 <script src="../data/site-data.js"></script><script src="../assets/site.js"></script></body></html>

@@ -22,7 +22,7 @@
     {
       "id": "ficc",
       "name": "FICC Division",
-      "colour": "#2f6db5",
+      "colour": "#4c8dff",
       "capital": 600000,
       "summary": "Rates, credit, FX, commodities and funding trades, run as six desks with senior and junior analysts.",
       "desks": [
@@ -55,7 +55,7 @@
     {
       "id": "equities",
       "name": "Equities Division",
-      "colour": "#7d96b6",
+      "colour": "#a9bad3",
       "capital": 200000,
       "summary": "Fundamental long and short equity ideas from sector teams, sized on conviction and liquidity.",
       "desks": [
@@ -76,7 +76,7 @@
     {
       "id": "hft",
       "name": "Hedge Funds & Trading",
-      "colour": "#1f8a9e",
+      "colour": "#2dd4bf",
       "capital": 200000,
       "summary": "Hedge fund style strategies run as a trading book, from discretionary macro to systematic and event-driven trades.",
       "desks": [

@@ -1,33 +1,32 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Performance, Global Markets Multi-Asset Fund</title><meta name="claude:search" content="A finance society fund website with live paper-trading performance, a research ledger of trade ideas, team and reading library. Deep navy and white institutional asset-manager style matching the society's logo with serif headings, line and bar charts and tables. Like a hedge fund or student investment club site."><meta name="description" content="Live paper-trading results of the ESCP Finance Society Global Markets Multi-Asset Fund, by team and desk."><meta name="theme-color" content="#07294a">
+<title>Performance, Global Markets Multi-Asset Fund</title><meta name="claude:search" content="A student finance society fund website with live paper-trading performance, a research ledger of trade ideas, team and reading library. Dark navy glass design with a glowing animated hero, tilted live chart cards, a scrolling ticker, a team carousel and a floating search bar. Like a hedge fund, fintech or research data site."><meta name="description" content="Live paper-trading results of the ESCP Finance Society Global Markets Multi-Asset Fund, by team and desk."><meta name="theme-color" content="#031427">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css"></head>
 <body data-page="performance" data-root="../"><div id="header"></div>
+<section class="page-head"><canvas aria-hidden="true"></canvas><div class="wrap"><div class="eyebrow rv">Performance</div><h1 class="rv d1">Live results</h1>
+<p class="lede rv d2">Every figure on this page is computed from the broker's own end-of-day records. Nothing is typed in by hand.</p><p class="meta rv d3" id="head-meta"></p><div class="rv d3" id="sample-slot"></div></div></section>
 
-<section class="page-head"><div class="wrap"><div class="eyebrow">Performance</div><h1>Live results</h1>
-<p class="lede">Every figure on this page is computed from the broker's own end-of-day records. Nothing is typed in by hand.</p><p class="meta" id="head-meta"></p></div></section>
-<div class="wrap"><div class="kf"><div class="figures" id="kf"></div></div>
+<div class="wrap"><div class="figs" id="kf"></div>
 
-<div class="section" style="padding-top:64px">
-<div class="block"><div class="eyebrow">Returns</div><h2>Growth since inception</h2>
-<div class="view-switch" role="group" aria-label="Chart view"><button type="button" data-view="portfolio" aria-pressed="true">Portfolio</button><button type="button" data-view="books" aria-pressed="false">By team</button></div>
+<section class="glass panel block rv" id="returns"><div class="eyebrow">Returns</div><h2>Growth since inception</h2>
+<div class="seg" role="group" aria-label="Chart view"><button type="button" data-view="portfolio" aria-pressed="true">Portfolio</button><button type="button" data-view="books" aria-pressed="false">By team</button></div>
 <div id="chart-growth"></div><p class="prov">Time-weighted, so deposits and withdrawals do not count as performance. A team's return is its P&amp;L over its own allocation plus what it has made or lost.</p>
-<h3 class="sub">P&amp;L by session</h3><div id="chart-pnl"></div></div>
+<h3 class="sub">P&amp;L by session</h3><div id="chart-pnl"></div></section>
 
-<div class="block"><div class="eyebrow">Risk</div><h2>Drawdown and key figures</h2><div id="chart-dd"></div>
+<section class="glass panel block rv" id="risk"><div class="eyebrow">Risk</div><h2>Drawdown and key figures</h2><div id="chart-dd"></div>
 <p class="prov">Drawdown is the fall from the highest point reached so far.</p>
-<div class="tbl-wrap" id="tbl-stats"></div><p class="prov" id="corr"></p></div>
+<div class="tbl-wrap" id="tbl-stats"></div><p class="prov" id="corr"></p></section>
 
-<div class="block"><div class="eyebrow">Positioning</div><h2>Exposure by team</h2><p class="prov" id="pos-meta"></p><div class="tbl-wrap" id="tbl-pos"></div></div>
+<section class="glass panel block rv" id="positioning"><div class="eyebrow">Positioning</div><h2>Exposure by team</h2><p class="prov" id="pos-meta"></p><div class="tbl-wrap" id="tbl-pos"></div></section>
 
-<div class="block"><div class="eyebrow">Attribution</div><h2>P&amp;L by desk</h2><div id="desk-bars" style="margin-top:28px"></div><p class="prov" id="desk-note"></p>
+<section class="glass panel block rv" id="desks"><div class="eyebrow">Attribution</div><h2>P&amp;L by desk</h2><div id="desk-bars" style="margin-top:22px"></div><p class="prov" id="desk-note"></p>
 <details class="method"><summary>How the numbers are made</summary><ul>
 <li>Each trading day a scheduled job downloads the account's report from Interactive Brokers (net asset value, deposits, P&amp;L per instrument and open positions) and rebuilds this page.</li>
 <li>Daily return is the day's P&amp;L over the previous day's equity. Returns are compounded, so the figure since inception is time-weighted.</li>
 <li>Volatility, Sharpe and Sortino are annualised on 252 sessions and are only shown after 20 sessions, because on a shorter record they mean very little. Sharpe uses no risk-free rate.</li>
 <li>Desk P&amp;L is the mark-to-market P&amp;L of the instruments each desk owns. What is left over (interest on cash, fees and anything not assigned) is shown on its own line, so the rows always add up to the fund's total.</li>
-</ul></details></div>
-</div></div>
-<div id="footer"></div>
+</ul></details></section>
+<div style="height:40px"></div></div>
+<div id="footer"></div><div id="cmd"></div>
 <script src="../data/site-data.js"></script><script src="../assets/site.js"></script></body></html>
