@@ -50,7 +50,7 @@
     var nav = [["index.html", "Overview", "overview"], ["performance/index.html", "Performance", "performance"], ["research/index.html", "Research", "research"], ["library/index.html", "Library", "library"]];
     var head = (F.synthetic ? '<div class="sample">Sample data. These figures are made up to preview the site and are not the fund\'s results.</div>' : "") +
       '<header class="site-header"><div class="wrap"><a class="brand" href="' + ROOT + 'index.html"><img src="' + ROOT + 'assets/logo-white.png" alt="' + esc(F.fund.society) + '" width="164" height="40">' +
-      '<span class="sub">The Fund</span></a><nav class="nav">' +
+      '<span class="sub">' + esc(F.fund.short_name) + '</span></a><nav class="nav">' +
       nav.map(function (n) { return '<a href="' + ROOT + n[0] + '"' + (PAGE === n[2] ? ' aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("") +
       '<a class="nav-cta" href="' + ROOT + 'index.html#contact">Contact</a></nav></div></header>';
     document.getElementById("header").innerHTML = head;
@@ -163,7 +163,7 @@
     var g = F.series.portfolio.growth, n = g.length; if (n < 2) return;
     var lo = Math.min.apply(null, g.concat([0])), hi = Math.max.apply(null, g.concat([0]));
     var w = 1600, h = 600, pad = 0.18;
-    var x = function (i) { return w * 0.35 + i * (w * 0.65) / (n - 1); };
+    var x = function (i) { return i * w / (n - 1); };
     var y = function (v) { return h * (1 - pad) - (v - lo) / ((hi - lo) || 1) * h * (1 - 2 * pad); };
     var d = "M" + x(0) + " " + y(g[0]);
     for (var i = 1; i < n; i++) d += "L" + x(i).toFixed(1) + " " + y(g[i]).toFixed(1);
@@ -171,8 +171,10 @@
     var grid = "";
     for (var k = 1; k < 8; k++) grid += '<line x1="0" x2="' + w + '" y1="' + (k * h / 8) + '" y2="' + (k * h / 8) + '" stroke="rgba(255,255,255,0.05)"/>';
     var svg = '<svg class="bg" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      '<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>' +
-      grid + '<path d="' + area + '" fill="url(#hg)"/><path d="' + d + '" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/></svg>';
+      '<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.12"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="hf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>' +
+      '<mask id="hm"><rect width="' + w + '" height="' + h + '" fill="url(#hf)"/></mask></defs>' +
+      grid + '<g mask="url(#hm)"><path d="' + area + '" fill="url(#hg)"/><path d="' + d + '" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/></g></svg>';
     el.insertAdjacentHTML("afterbegin", svg);
   }
 
@@ -181,7 +183,7 @@
     var st = F.stats.portfolio, live = F.ideas.filter(function (i) { return i.status === "live"; }).length;
     headBackground($(".hero"));
     set("#hero-eyebrow", esc(F.fund.society));
-    set("#hero-title", esc(F.fund.fund_name));
+    set("#hero-title", esc(F.fund.short_name));
     set("#hero-lede", esc(F.fund.tagline) + " Every position trades in an " + esc(F.fund.broker) + " paper account and the results below update each trading day.");
     set("#hero-figs",
       "<div><b>" + usdShort(F.latest.aum) + "</b><span>Net asset value</span></div>" +
@@ -260,7 +262,11 @@
     ];
     set("#tbl-stats", "<table><thead><tr><th>Measure</th>" + cols.map(function (c) { return '<th class="r">' + esc(c[0]) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       rowsDef.map(function (r) { return "<tr><td>" + r[0] + "</td>" + cols.map(function (c) { return '<td class="r">' + (c[1] && c[1].sessions ? r[1](c[1]) : '<span class="na">not measured</span>') + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>");
-    if (F.correlation) set("#corr", "Correlation of the two books' daily returns " + (F.correlation.value == null ? "needs " + st.needs + " shared sessions, has " + F.correlation.sessions : "is " + F.correlation.value.toFixed(2) + " over " + F.correlation.sessions + " sessions. On a short record its error band is wide, so read it as a rough guide") + ".");
+    var cs = (F.correlation || []).filter(function (c) { return c.value != null; });
+    if (cs.length) set("#corr", "Correlation of daily returns between the teams, over " + cs[0].sessions + " sessions. " +
+      cs.map(function (c) { return esc(bookById(c.a).name) + " and " + esc(bookById(c.b).name) + " " + c.value.toFixed(2); }).join(", ") +
+      ". On a short record these move a lot, so read them as a rough guide.");
+    else if (F.correlation && F.correlation.length) set("#corr", "Correlations between the teams need " + st.needs + " shared sessions.");
 
     // positioning
     var P = F.positioning;

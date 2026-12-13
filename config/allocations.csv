@@ -15,3 +15,7 @@ NKE,equities,consumer,2026-11-06,,Q-003
 LLY,equities,consumer,2026-11-06,,Q-004
 CAT,equities,industrials,2026-11-11,,Q-005
 XOM,equities,industrials,2026-11-11,,Q-006
+GLD,hft,macro-hf,2026-11-04,,H-001
+ARKK,hft,macro-hf,2026-11-13,,H-002
+DBMF,hft,systematic,2026-11-03,,H-003
+MNA,hft,event,2026-11-05,,H-004

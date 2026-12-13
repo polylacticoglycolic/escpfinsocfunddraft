@@ -1,9 +1,9 @@
 {
-  "_note": "Everything the site says about the fund that is not measured. Edit freely. Book and desk names below are placeholders to rename. Capital is each book's starting allocation in the paper account, used as the base for its returns.",
+  "_note": "Everything the site says about the fund that is not measured. Edit freely. Desk names are placeholders to rename. Capital is each team's hypothetical allocation within the paper account (60/20/20), used as the base for its returns.",
   "society": "ESCP Finance Society",
-  "fund_name": "ESCP Finance Society Fund",
-  "short_name": "FinSoc Fund",
-  "tagline": "A student-run, multi-desk paper portfolio managed by the ESCP Finance Society.",
+  "fund_name": "ESCP Finance Society Global Markets Multi-Asset Fund",
+  "short_name": "Global Markets Multi-Asset Fund",
+  "tagline": "A student-run multi-asset paper portfolio across FICC, equities and hedge fund strategies, managed by the ESCP Finance Society.",
   "base_currency": "USD",
   "broker": "Interactive Brokers",
   "account_type": "paper",
@@ -56,7 +56,7 @@
       "id": "equities",
       "name": "Equities Division",
       "colour": "#7d96b6",
-      "capital": 400000,
+      "capital": 200000,
       "summary": "Fundamental long and short equity ideas from sector teams, sized on conviction and liquidity.",
       "desks": [
         {
@@ -72,6 +72,27 @@
           "name": "Industrials and Energy"
         }
       ]
+    },
+    {
+      "id": "hft",
+      "name": "Hedge Funds & Trading",
+      "colour": "#1f8a9e",
+      "capital": 200000,
+      "summary": "Hedge fund style strategies run as a trading book, from discretionary macro to systematic and event-driven trades.",
+      "desks": [
+        {
+          "id": "macro-hf",
+          "name": "Global Macro"
+        },
+        {
+          "id": "systematic",
+          "name": "Systematic and Quant"
+        },
+        {
+          "id": "event",
+          "name": "Event Driven"
+        }
+      ]
     }
   ],
   "process": [
@@ -84,8 +105,8 @@
       "A written memo with entry, sizing, target, stop and the data behind it, reviewed by the desk head."
     ],
     [
-      "Division review",
-      "The division head challenges the memo and sets risk limits before anything is traded."
+      "Team review",
+      "The team head challenges the memo and sets risk limits before anything is traded."
     ],
     [
       "Paper book",

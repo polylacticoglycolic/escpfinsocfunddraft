@@ -127,11 +127,12 @@ def build() -> dict:
         book_rets[b["id"]] = dict(zip(dts_k, rets_k))
         latest_equity[b["id"]] = eq
 
-    corr = None
-    if len(book_ids) == 2:
-        common = sorted(set(book_rets[book_ids[0]]) & set(book_rets[book_ids[1]]))
-        corr = {"value": M.correlation([book_rets[book_ids[0]][d] for d in common], [book_rets[book_ids[1]][d] for d in common]),
-                "sessions": len(common)}
+    corr = []
+    for i, x in enumerate(book_ids):
+        for y in book_ids[i + 1:]:
+            common = sorted(set(book_rets[x]) & set(book_rets[y]))
+            corr.append({"a": x, "b": y, "sessions": len(common),
+                         "value": M.correlation([book_rets[x][d] for d in common], [book_rets[y][d] for d in common])})
 
     # positioning, aggregates only
     pos = read_csv(HIST / "positions_latest.csv")
