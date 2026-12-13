@@ -2,8 +2,6 @@
 
 A public site for the society's paper fund. It shows who runs the fund, live results from the
 Interactive Brokers paper account, a research ledger of every trade idea and a reading library.
-It is modelled on the QUANTT Event Driven Trading site (event-driven.quantt.ca) but built to run for
-free on GitHub Pages, with no server to look after.
 
 ```
 IBKR Flex report  ─►  pipeline/ibkr_flex.py  ─►  data/history/*.csv  ─►  pipeline/build.py  ─►  site/data/site-data.js  ─►  GitHub Pages
