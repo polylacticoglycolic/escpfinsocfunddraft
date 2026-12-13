@@ -49,15 +49,15 @@
   function shell() {
     var nav = [["index.html", "Overview", "overview"], ["performance/index.html", "Performance", "performance"], ["research/index.html", "Research", "research"], ["library/index.html", "Library", "library"]];
     var head = (F.synthetic ? '<div class="sample">Sample data. These figures are made up to preview the site and are not the fund\'s results.</div>' : "") +
-      '<header class="site-header"><div class="wrap"><a class="brand" href="' + ROOT + 'index.html"><span class="mark">FS</span>' +
-      '<span class="name">' + esc(F.fund.short_name) + '</span><span class="sub">' + esc(F.fund.society) + "</span></a><nav class=\"nav\">" +
+      '<header class="site-header"><div class="wrap"><a class="brand" href="' + ROOT + 'index.html"><img src="' + ROOT + 'assets/logo-white.png" alt="' + esc(F.fund.society) + '" width="164" height="40">' +
+      '<span class="sub">The Fund</span></a><nav class="nav">' +
       nav.map(function (n) { return '<a href="' + ROOT + n[0] + '"' + (PAGE === n[2] ? ' aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("") +
       '<a class="nav-cta" href="' + ROOT + 'index.html#contact">Contact</a></nav></div></header>';
     document.getElementById("header").innerHTML = head;
     var c = F.fund.contact;
     document.getElementById("footer").innerHTML =
       '<footer class="site-footer"><div class="wrap"><div class="cols3">' +
-      "<div><h4>" + esc(F.fund.fund_name) + "</h4><p>" + esc(F.fund.tagline) + "</p></div>" +
+      "<div><img class=\"flogo\" src=\"" + ROOT + "assets/logo-white.png\" alt=\"" + esc(F.fund.society) + "\" width=\"196\" height=\"48\"><p>" + esc(F.fund.tagline) + "</p></div>" +
       "<div><h4>Site</h4><ul>" + nav.map(function (n) { return '<li><a href="' + ROOT + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>Contact</h4><p>" + esc(c.name) + ", " + esc(c.title) + '<br><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a></p></div>" +
       '</div><div class="legal">' + esc(F.fund.disclaimer) + "<br>Data to " + date(F.latest.date) + ". Page built " + date(F.generated_at.slice(0, 10)) + ". © " + F.generated_at.slice(0, 4) + " " + esc(F.fund.society) + ".</div></div></footer>";
@@ -171,8 +171,8 @@
     var grid = "";
     for (var k = 1; k < 8; k++) grid += '<line x1="0" x2="' + w + '" y1="' + (k * h / 8) + '" y2="' + (k * h / 8) + '" stroke="rgba(255,255,255,0.05)"/>';
     var svg = '<svg class="bg" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      '<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a45c" stop-opacity="0.22"/><stop offset="1" stop-color="#c9a45c" stop-opacity="0"/></linearGradient></defs>' +
-      grid + '<path d="' + area + '" fill="url(#hg)"/><path d="' + d + '" fill="none" stroke="#c9a45c" stroke-opacity="0.65" stroke-width="2"/></svg>';
+      '<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>' +
+      grid + '<path d="' + area + '" fill="url(#hg)"/><path d="' + d + '" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/></svg>';
     el.insertAdjacentHTML("afterbegin", svg);
   }
 
@@ -225,7 +225,7 @@
       fig(pct(st.max_dd), "Maximum drawdown", cls(st.max_dd), st.max_dd_date ? date(st.max_dd_date) : "") +
       fig(usd(F.latest.pnl_day, true), "Latest session", cls(F.latest.pnl_day), date(F.latest.date)));
 
-    var pf = { name: "Portfolio", color: "#101418", width: 2.4 };
+    var pf = { name: "Portfolio", color: "#07294a", width: 2.4 };
     var view = "portfolio";
     function seriesFor(key) {
       var out = [Object.assign({}, pf, { v: S.portfolio[key] })];
@@ -311,7 +311,7 @@
       set("#tbl-ideas", "<table><thead><tr><th>ID</th><th>Idea</th><th>Desk</th><th>Direction</th><th>Stage</th><th>Opened</th><th class=\"r\">P&amp;L</th></tr></thead><tbody>" +
         rows.map(function (i) {
           var b = bookById(i.book);
-          return "<tr><td>" + esc(i.id) + '</td><td class="wrapc"><b style="color:var(--ink)">' + esc(i.title) + "</b><br><span class=\"na\">" + esc(i.instrument) + ". " + esc(i.thesis) + "</span>" +
+          return "<tr><td>" + esc(i.id) + '</td><td class="wrapc"><b style="color:var(--navy)">' + esc(i.title) + "</b><br><span class=\"na\">" + esc(i.instrument) + ". " + esc(i.thesis) + "</span>" +
             (i.memo_url ? '<br><a href="' + esc(i.memo_url) + '">Read the memo</a>' : "") + "</td><td>" + (b ? '<span class="dot" style="background:' + b.colour + '"></span>' : "") + esc(deskName(i.book, i.desk)) + "</td><td>" + esc(i.direction) +
             '</td><td><span class="status ' + esc(i.status) + '">' + esc(i.status) + "</span></td><td>" + (i.opened ? date(i.opened) : "") + '</td><td class="r">' + (i.pnl == null ? "" : colored(usd(i.pnl, true), i.pnl)) + "</td></tr>";
         }).join("") + "</tbody></table>");
