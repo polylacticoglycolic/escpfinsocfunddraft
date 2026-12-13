@@ -1,0 +1,17 @@
+symbol,book,desk,from,to,idea_id
+# Which desk owns each instrument. One row per holding period.
+# symbol must match the IBKR symbol in the Flex report. Leave "to" empty while the trade is open.
+# Anything held but not listed here shows on the site as "Unallocated", so nothing goes missing.
+IEF,ficc,rates,2026-11-03,,R-001
+HYG,ficc,credit,2026-11-03,,C-001
+LQD,ficc,credit,2026-11-10,,C-002
+FXE,ficc,fx,2026-11-04,,F-001
+CPER,ficc,commodities,2026-11-05,,M-001
+EWZ,ficc,macro,2026-11-12,,E-001
+BIL,ficc,repo,2026-11-03,,P-001
+NVDA,equities,tmt,2026-11-03,,Q-001
+MSFT,equities,tmt,2026-11-03,,Q-002
+NKE,equities,consumer,2026-11-06,,Q-003
+LLY,equities,consumer,2026-11-06,,Q-004
+CAT,equities,industrials,2026-11-11,,Q-005
+XOM,equities,industrials,2026-11-11,,Q-006

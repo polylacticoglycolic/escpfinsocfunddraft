@@ -1,0 +1,69 @@
+# Fetch the account's records from IBKR, rebuild the site and publish it to GitHub Pages.
+# Runs every weekday morning (Madrid time) after the US close, on every push to main, and by hand.
+name: update-site
+
+on:
+  schedule:
+    - cron: "30 6 * * 2-6"   # 06:30 UTC Tue to Sat, so each Mon to Fri session is in
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests
+        run: python -m unittest discover tests
+
+      - name: Fetch from IBKR
+        if: ${{ github.event_name != 'push' }}
+        env:
+          IBKR_FLEX_TOKEN: ${{ secrets.IBKR_FLEX_TOKEN }}
+          IBKR_FLEX_QUERY_ID: ${{ secrets.IBKR_FLEX_QUERY_ID }}
+        run: |
+          if [ -z "$IBKR_FLEX_TOKEN" ]; then
+            echo "No IBKR secrets set, keeping the existing history"
+          else
+            python -m pipeline.ibkr_flex
+          fi
+
+      - name: Build
+        run: python -m pipeline.build
+
+      - name: Save the history
+        run: |
+          git config user.name "fund-bot"
+          git config user.email "fund-bot@users.noreply.github.com"
+          git add data/history site/data
+          git diff --cached --quiet || git commit -m "Data to $(tail -n1 data/history/nav.csv | cut -d, -f1)"
+          git push
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

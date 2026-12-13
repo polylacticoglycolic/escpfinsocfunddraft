@@ -1,0 +1,26 @@
+{
+  "_note": "Sources the desks rely on. Grouped by topic. Add freely. Each entry has a title, authors, year, a link and one line on why the society reads it.",
+  "groups": [
+    {
+      "name": "Rates and central banks",
+      "items": [
+        {"title": "Expected Returns", "authors": "Antti Ilmanen", "year": 2011, "url": "", "why": "The reference text on carry, value and term premia across asset classes."},
+        {"title": "Treasury Term Premium estimates (ACM)", "authors": "Federal Reserve Bank of New York", "year": 2013, "url": "https://www.newyorkfed.org/research/data_indicators/term-premia-tabs", "why": "How much of a yield move is expectations and how much is compensation for duration."}
+      ]
+    },
+    {
+      "name": "Credit",
+      "items": [
+        {"title": "Default and recovery studies", "authors": "Moody's Investors Service", "year": 2025, "url": "", "why": "Base rates for defaults when judging whether spreads pay enough."},
+        {"title": "The Determinants of Credit Spread Changes", "authors": "Collin-Dufresne, Goldstein and Martin", "year": 2001, "url": "", "why": "Why structural models explain so little of how spreads move."}
+      ]
+    },
+    {
+      "name": "Risk and portfolio construction",
+      "items": [
+        {"title": "Active Portfolio Management", "authors": "Grinold and Kahn", "year": 1999, "url": "", "why": "Information ratio, breadth and how to size many small edges."},
+        {"title": "The Sharpe Ratio", "authors": "William F. Sharpe", "year": 1994, "url": "", "why": "What the ratio on our performance page means and where it misleads."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "_note": "Names, titles and LinkedIn links shown on the overview page. Photos are optional (put them in site/assets/img/team/ and give the path). Placeholder rows are marked and should be replaced.",
+  "groups": [
+    {
+      "name": "Fund leadership",
+      "members": [
+        {"name": "Garv Khanna", "title": "Head of FICC Division", "linkedin": "", "photo": ""},
+        {"name": "Name Surname", "title": "Head of Equities Division", "linkedin": "", "photo": "", "placeholder": true},
+        {"name": "Name Surname", "title": "Chief Risk Officer", "linkedin": "", "photo": "", "placeholder": true}
+      ]
+    },
+    {
+      "name": "FICC desk heads",
+      "members": [
+        {"name": "Name Surname", "title": "Rates", "linkedin": "", "photo": "", "placeholder": true},
+        {"name": "Name Surname", "title": "Credit", "linkedin": "", "photo": "", "placeholder": true},
+        {"name": "Name Surname", "title": "FX", "linkedin": "", "photo": "", "placeholder": true},
+        {"name": "Name Surname", "title": "Commodities", "linkedin": "", "photo": "", "placeholder": true},
+        {"name": "Name Surname", "title": "Macro and EM", "linkedin": "", "photo": "", "placeholder": true},
+        {"name": "Name Surname", "title": "Repo and Funding", "linkedin": "", "photo": "", "placeholder": true}
+      ]
+    }
+  ]
+}
